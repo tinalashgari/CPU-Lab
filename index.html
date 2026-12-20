@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CPU Lab — an interactive computer architecture learning dashboard.">
+  <title>CPU Lab | Computer Architecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">◈</span><span>CPU<span class="brand-light">LAB</span><small>COMPUTER ARCHITECTURE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="alu"><span>∑</span> ALU Simulator</button>
+      <button class="nav-item" data-view="registers"><span>▤</span> Registers</button>
+      <button class="nav-item" data-view="cycle"><span>⟳</span> Instruction Cycle</button>
+      <button class="nav-item" data-view="pipeline"><span>⌁</span> CPU Pipeline</button>
+      <button class="nav-item" data-view="converter"><span>01</span> Number Converter</button>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>SIMULATOR READY</span><span class="version">v1.0</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">LEARNING ENVIRONMENT / <span id="crumb">OVERVIEW</span></div><h1 id="page-title">Computer Architecture <span>Workspace</span></h1></div><div class="top-right"><span class="live"><i></i> SYSTEM ONLINE</span><div class="avatar">CL</div></div></header>
+      <section id="overview" class="view active">
+        <div class="welcome"><div><div class="eyebrow accent">INTERACTIVE LEARNING PLATFORM</div><h2>Understand what happens<br>inside a <em>processor.</em></h2><p>Explore the fundamental building blocks of a CPU through hands-on simulations.</p><button class="primary" data-go="alu">Launch ALU simulator <b>↗</b></button></div><div class="chip-art"><div class="chip-core">CPU<small>CORE</small></div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="chip-tag tag-a">ALU</span><span class="chip-tag tag-b">CU</span><span class="chip-tag tag-c">REG</span><span class="chip-tag tag-d">BUS</span></div></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR TOOLKIT</div><h3>Explore modules</h3></div><span class="muted">05 INTERACTIVE MODULES</span></div>
+        <div class="module-grid">
+          <button class="module-card" data-go="alu"><span class="module-icon purple">∑</span><span class="card-arrow">↗</span><h4>ALU Simulator</h4><p>Perform arithmetic and logic operations on binary values.</p><small>ARITHMETIC / LOGIC</small></button>
+          <button class="module-card" data-go="registers"><span class="module-icon blue">▤</span><span class="card-arrow">↗</span><h4>Register Bank</h4><p>Inspect and edit a simplified set of CPU registers.</p><small>DATA STORAGE</small></button>
+          <button class="module-card" data-go="cycle"><span class="module-icon orange">⟳</span><span class="card-arrow">↗</span><h4>Instruction Cycle</h4><p>Walk through Fetch, Decode and Execute stages.</p><small>CONTROL UNIT</small></button>
+          <button class="module-card" data-go="pipeline"><span class="module-icon green">⌁</span><span class="card-arrow">↗</span><h4>CPU Pipeline</h4><p>See how instruction stages overlap in a pipeline.</p><small>PERFORMANCE</small></button>
+          <button class="module-card" data-go="converter"><span class="module-icon pink">01</span><span class="card-arrow">↗</span><h4>Number Systems</h4><p>Convert values between binary, decimal and hex.</p><small>DATA REPRESENTATION</small></button>
+        </div>
+        <div class="bottom-grid"><div class="panel"><div class="panel-head"><div><div class="eyebrow">PROCESSOR OVERVIEW</div><h3>Inside the CPU</h3></div><span class="pill">CONCEPT MAP</span></div><div class="cpu-map"><div class="cpu-box control">CONTROL UNIT<small>Directs operations</small></div><div class="cpu-box alu-box">ALU<small>Calculations & logic</small></div><div class="cpu-box regs">REGISTERS<small>Fast data storage</small></div><div class="bus-line">SYSTEM BUS</div></div></div><div class="panel facts"><div class="eyebrow">QUICK CONCEPT</div><h3>What is a CPU?</h3><p>The Central Processing Unit executes program instructions. It coordinates data movement, performs calculations and controls the computer's operations.</p><div class="fact-row"><span>CORE COMPONENTS</span><b>ALU · CU · REGISTERS</b></div><div class="fact-row"><span>INSTRUCTION FLOW</span><b>FETCH → DECODE → EXECUTE</b></div></div></div>
+      </section>
+      <section id="alu" class="view">
+        <div class="intro"><div class="eyebrow accent">MODULE 01 / PROCESSING</div><h2>Arithmetic Logic Unit</h2><p>The ALU is the part of the processor that performs arithmetic and logical operations.</p></div>
+        <div class="panel simulator"><div class="panel-head"><div><div class="eyebrow">OPERATION CONSOLE</div><h3>Run a calculation</h3></div><span class="pill">8-BIT MODE</span></div>
+          <div class="alu-inputs"><label>OPERAND A<input id="operand-a" value="00001100" maxlength="8" spellcheck="false"></label><div class="operator">＋</div><label>OPERAND B<input id="operand-b" value="00000101" maxlength="8" spellcheck="false"></label></div>
+          <div class="op-select"><label for="operation">SELECT OPERATION</label><select id="operation"><option value="ADD">Addition (A + B)</option><option value="SUB">Subtraction (A - B)</option><option value="AND">Bitwise AND</option><option value="OR">Bitwise OR</option><option value="XOR">Bitwise XOR</option><option value="NOT">Bitwise NOT (A)</option></select><button class="primary" id="calculate">Execute operation ↗</button></div>
+          <div class="result-box"><div><div class="eyebrow">RESULT / BINARY</div><div class="result-value" id="alu-result">00010001</div></div><div class="result-meta"><span>DECIMAL <b id="alu-dec">17</b></span><span>STATUS <b class="success" id="alu-status">READY</b></span></div></div><p class="hint" id="alu-hint">Enter exactly 8 binary digits (0 or 1) for each operand.</p>
+        </div>
+      </section>
+      <section id="registers" class="view">
+        <div class="intro"><div class="eyebrow accent">MODULE 02 / STORAGE</div><h2>Register Bank</h2><p>Registers are small, high-speed storage locations inside the CPU.</p></div>
+        <div class="panel"><div class="panel-head"><div><div class="eyebrow">GENERAL PURPOSE REGISTERS</div><h3>Register file</h3></div><button class="secondary" id="reset-regs">Reset values</button></div><div class="register-grid" id="register-grid"></div><p class="hint">Edit any register value. Values are represented as 8-bit binary numbers.</p></div>
+      </section>
+      <section id="cycle" class="view">
+        <div class="intro"><div class="eyebrow accent">MODULE 03 / CONTROL</div><h2>Instruction Cycle</h2><p>Follow the classic three-stage instruction cycle used to explain how a CPU processes instructions.</p></div>
+        <div class="panel cycle-panel"><div class="cycle-track"><div class="cycle-stage selected" data-stage="0"><b>01</b><span>FETCH</span><small>Get instruction</small></div><i>→</i><div class="cycle-stage" data-stage="1"><b>02</b><span>DECODE</span><small>Interpret instruction</small></div><i>→</i><div class="cycle-stage" data-stage="2"><b>03</b><span>EXECUTE</span><small>Perform operation</small></div></div><div class="stage-detail"><div class="stage-number" id="stage-number">01</div><div><div class="eyebrow" id="stage-kicker">PROGRAM COUNTER</div><h3 id="stage-title">Fetch the instruction</h3><p id="stage-desc">The Program Counter (PC) holds the address of the next instruction. The CPU reads that instruction from memory and places it in the Instruction Register (IR).</p></div></div><div class="controls"><button class="secondary" id="cycle-prev" disabled>← Previous</button><button class="primary" id="cycle-next">Next stage →</button></div></div>
+      </section>
+      <section id="pipeline" class="view">
+        <div class="intro"><div class="eyebrow accent">MODULE 04 / PERFORMANCE</div><h2>CPU Pipeline</h2><p>Pipelining overlaps instruction stages to improve processor throughput.</p></div>
+        <div class="panel"><div class="panel-head"><div><div class="eyebrow">5-STAGE PIPELINE</div><h3>Instruction timeline</h3></div><button class="primary" id="run-pipeline">Run simulation ↗</button></div><div class="pipeline-legend"><span>IF · Instruction Fetch</span><span>ID · Instruction Decode</span><span>EX · Execute</span><span>MEM · Memory</span><span>WB · Write Back</span></div><div class="pipeline-wrap"><div class="pipeline-grid" id="pipeline-grid"></div></div><p class="hint" id="pipeline-status">Select “Run simulation” to see five instructions move through the pipeline.</p></div>
+      </section>
+      <section id="converter" class="view">
+        <div class="intro"><div class="eyebrow accent">MODULE 05 / REPRESENTATION</div><h2>Number Systems</h2><p>Computers use binary internally. Convert values to understand how data is represented.</p></div>
+        <div class="panel converter"><div class="panel-head"><div><div class="eyebrow">BASE CONVERTER</div><h3>Convert a number</h3></div><span class="pill">BASE 2 / 10 / 16</span></div><label class="wide-label">INPUT VALUE<input id="convert-input" value="42" spellcheck="false"></label><div class="base-select"><label>FROM<select id="from-base"><option value="10">Decimal (10)</option><option value="2">Binary (2)</option><option value="16">Hexadecimal (16)</option></select></label><label>TO<select id="to-base"><option value="2">Binary (2)</option><option value="10">Decimal (10)</option><option value="16">Hexadecimal (16)</option></select></label></div><button class="primary" id="convert">Convert value ↗</button><div class="conversion-results"><div><small>BINARY · BASE 2</small><b id="out-bin">00101010</b></div><div><small>DECIMAL · BASE 10</small><b id="out-dec">42</b></div><div><small>HEXADECIMAL · BASE 16</small><b id="out-hex">2A</b></div></div><p class="hint" id="convert-hint">Tip: use 0–1 for binary and 0–9, A–F for hexadecimal.</p></div>
+      </section>
+      <footer><span>CPU LAB <b>·</b> COMPUTER ARCHITECTURE PROJECT</span><span>BUILT FOR LEARNING <b>◈</b></span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body></html>
